@@ -1,0 +1,65 @@
+import React, { FC, ReactNode } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import CustomButton from './CustomButton';
+
+interface Props {
+  children: ReactNode;
+  title?: string;
+  footerText?: string;
+  footerLink?: string;
+  btnText?: string;
+  onSubmit?: () => void;
+  onFooterLinkPress?: () => void;
+}
+
+const FormContainer: FC<Props> = ({
+  children,
+  title,
+  btnText,
+  onSubmit,
+  footerText,
+  footerLink,
+  onFooterLinkPress,
+}) => {
+  return (
+    <>
+      <View style={styles.formContainer}>
+        <Text style={styles.header}>{title}</Text>
+        {children}
+        <CustomButton title={btnText} onPress={onSubmit} />
+      </View>
+
+      <Text style={styles.alreadyAcc}>
+        {footerText}{' '}
+        <Text style={styles.SignUpTxt} onPress={onFooterLinkPress}>
+          {footerLink}
+        </Text>
+      </Text>
+    </>
+  );
+};
+
+export default FormContainer;
+
+const styles = StyleSheet.create({
+  formContainer: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  header: {
+    fontSize: 34,
+    marginBottom: 20,
+  },
+  alreadyAcc: {
+    textAlign: 'center',
+    paddingRight: 5,
+    fontSize: 15,
+    fontStyle: 'italic',
+    textDecorationLine: 'underline',
+    paddingBottom: 40,
+  },
+  SignUpTxt: {
+    fontWeight: '700',
+    color: '#162ff0',
+  },
+});
