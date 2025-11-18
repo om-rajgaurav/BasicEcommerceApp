@@ -10,6 +10,8 @@ interface Props {
   btnText?: string;
   onSubmit?: () => void;
   onFooterLinkPress?: () => void;
+  loading?: boolean;
+  err?: string;
 }
 
 const FormContainer: FC<Props> = ({
@@ -19,16 +21,19 @@ const FormContainer: FC<Props> = ({
   onSubmit,
   footerText,
   footerLink,
+  loading,
+  err,
   onFooterLinkPress,
 }) => {
+
   return (
     <>
       <View style={styles.formContainer}>
         <Text style={styles.header}>{title}</Text>
         {children}
-        <CustomButton title={btnText} onPress={onSubmit} />
+        <CustomButton title={btnText} onPress={onSubmit} loading={loading} />
+      {err ? <Text style={styles.errorText}>{err}</Text> : null}
       </View>
-
       <Text style={styles.alreadyAcc}>
         {footerText}{' '}
         <Text style={styles.SignUpTxt} onPress={onFooterLinkPress}>
@@ -61,5 +66,11 @@ const styles = StyleSheet.create({
   SignUpTxt: {
     fontWeight: '700',
     color: '#162ff0',
+  },
+  errorText: {
+    marginTop: 15,
+    color: 'red',
+    fontSize: 19,
+    textAlign:'center',
   },
 });

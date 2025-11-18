@@ -1,26 +1,27 @@
 import React, { FC } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { SignIn, SignUp } from '@screens/index';
-import { navConst } from '@constants/navConstants';
 import { NavUtils } from '@src/utils';
-const Stack = createNativeStackNavigator();
-
+import useAuth from '@src/hooks/AuthContext';
+import AppStack from './AppStack';
+import AuthStack from './AuthStack';
+import { Text, View } from 'react-native';
 
 const Navigation: FC = () => {
+  const { isAuthenticated, busy } = useAuth();
+
   return (
     <NavigationContainer ref={NavUtils.navigationRef}>
-      <Stack.Navigator
-        screenOptions={{
-          headerShown: false,
-          gestureEnabled: true,
-        }}
-      >
-        <Stack.Screen name={navConst.SIGN_IN} component={SignIn} />
-        <Stack.Screen name={navConst.SIGN_UP} component={SignUp} />
-      </Stack.Navigator>
+      {isAuthenticated ? busy ? <BusyView /> : <AppStack /> : <AuthStack />}
     </NavigationContainer>
   );
 };
 
 export default Navigation;
+
+const BusyView: FC = () => {
+  return (
+    <View style={{flex:1, justifyContent:'center', alignItems:'center'}}>
+      <Text>Fetching data from server Loading...</Text>
+    </View>
+  );
+};

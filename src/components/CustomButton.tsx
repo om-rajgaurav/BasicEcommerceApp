@@ -5,7 +5,6 @@ import {
   StyleSheet,
   Text,
   TextStyle,
-  TouchableOpacity,
 } from 'react-native';
 
 interface Props {
@@ -13,6 +12,7 @@ interface Props {
   title?: string;
   titleStyle?: StyleProp<TextStyle>;
   buttonStyle?: StyleProp<TextStyle>;
+  loading?: boolean;
 }
 
 const CustomButton: FC<Props> = ({
@@ -20,6 +20,7 @@ const CustomButton: FC<Props> = ({
   titleStyle,
   buttonStyle,
   onPress,
+  loading,
 }) => {
   return (
     <Pressable
@@ -30,7 +31,11 @@ const CustomButton: FC<Props> = ({
       })}
       onPress={onPress}
     >
-      <Text style={[styles.btnText, titleStyle]}>{title}</Text>
+      {loading ? (
+        <Text style={[styles.btnText, titleStyle]}>Loading...</Text>
+      ) : (
+        <Text style={[styles.btnText, titleStyle]}>{title}</Text>
+      )}
     </Pressable>
   );
 };

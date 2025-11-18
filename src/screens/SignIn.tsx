@@ -1,9 +1,10 @@
 import React, { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import CustomInput from '@components/CustomInput';
-import { NavUtils } from '@utils/index';
+import { NavUtils, storage } from '@utils/index';
 import { navConst } from '@constants/navConstants';
-import FormContainer from '@src/components/FormContainer';
+import FormContainer from '@components/FormContainer';
+import client from '@services/client';
 
 type FormData = {
   email: string;
@@ -19,6 +20,8 @@ const SignIn: FC = () => {
   });
 
   const [errors, setErrors] = useState<Errors>({});
+  const [err, setErr] = useState<string>('');
+  const [loading, setLoading] = useState(false);
 
   const setField = (field: keyof FormData, value: string) => {
     setForm(prev => ({ ...prev, [field]: value }));
@@ -40,10 +43,25 @@ const SignIn: FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!validateForm()) return;
-
-    console.log('Form Submitted', form);
+    setLoading(true);
+    setErr('');
+    try {
+      const res = await client.post('/auth/sign-in', form);
+      const authToken = res.data.token;
+      storage.saveItem('auth_token', authToken);
+      if (res.status === 200) {
+        NavUtils.navigate(navConst.HOME, {
+          user: res.data,
+        });
+      }
+      setLoading(false);
+    } catch (error) {
+      console.log('loginError', error);
+      setErr('Login failed');
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,6 +73,8 @@ const SignIn: FC = () => {
         btnText="Login"
         onSubmit={handleSubmit}
         onFooterLinkPress={() => NavUtils.navigate(navConst.SIGN_UP)}
+        err={err}
+        loading={loading}
       >
         {/* Email */}
         <CustomInput
@@ -64,7 +84,7 @@ const SignIn: FC = () => {
           onChangeText={text => setField('email', text)}
           autoCapitalize="none"
           keyboardType="email-address"
-          errorMessage={errors.email} // ⬅ cleaner error passing
+          errorMessage={errors.email}
         />
 
         {/* Password */}
