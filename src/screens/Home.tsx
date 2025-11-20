@@ -1,13 +1,16 @@
 import React, { FC, useEffect, useState } from 'react';
+import { colors } from '@src/theme/colors';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-
 
 //local imports
 import client from '@src/services/client';
-import ProductCard from '@src/components/Card';
+import ProductCard from '@src/components/ProductCard';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryBtn from '@src/components/CategoryBtn';
 import CategoriesList from '@src/components/CategoriesList';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { HomeNavigatorProps } from '@src/navigation/HomeStack';
+import { navConst } from '@src/constants/navConstants';
 
 type Products = {
   id: number;
@@ -22,13 +25,14 @@ type Products = {
 };
 
 const Home: FC = () => {
+  const navigation = useNavigation<NavigationProp<HomeNavigatorProps>>();
   const [products, setProducts] = useState<Products[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState('All');
 
   const fetchProducts = async () => {
     try {
-      const { data } = await client.get<{ products: products[] }>(
+      const { data } = await client.get<{ products: Products[] }>(
         'product/products',
       );
       setProducts(data.products);
@@ -54,7 +58,7 @@ const Home: FC = () => {
       category = '';
     }
     try {
-      const { data } = await client.get<{ products: products[] }>(
+      const { data } = await client.get<{ products: Products[] }>(
         'product/products/' + category,
       );
       setProducts(data.products);
@@ -71,8 +75,11 @@ const Home: FC = () => {
   const renderCard = ({ item }: { item: Products }) => (
     <ProductCard
       product={item}
-      onPress={p => console.log('open', p.id)}
-      onAddToCart={p => console.log('add to cart', p.id)}
+      onPress={() =>
+        navigation.navigate(navConst.PRODUCT_DETAILS, {
+          productId: String(item.id),
+        })
+      }
     />
   );
 
@@ -114,12 +121,12 @@ export default Home;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#aba9a9',
+    backgroundColor: colors.grey100,
   },
   separator: {
     height: 4,
     width: '40%',
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.grey200,
     marginHorizontal: 'auto',
     marginBottom: 5,
   },

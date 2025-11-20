@@ -11,15 +11,19 @@ interface defaultValueProps {
   isAuthenticated: boolean;
   profile: profile | null;
   busy: boolean;
+  setIsAuthenticated?: (value: boolean) => void;
+  setBusy?: (value: boolean) => void;
 }
 
 const AuthContext = createContext<defaultValueProps>({
   isAuthenticated: false,
   profile: null,
   busy: true,
+  setIsAuthenticated: () => { },
+  setBusy: () => {},
 });
 
-export const AuthContextProvider = ({
+export const AuthProvider = ({
   children,
 }: {
   children: React.ReactNode;
@@ -62,7 +66,7 @@ export const AuthContextProvider = ({
     };
   }, []);
 
-  const value = { isAuthenticated, profile, busy };
+  const value = { isAuthenticated, profile, busy,setIsAuthenticated,setBusy };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

@@ -1,4 +1,5 @@
 import React, { FC, useState } from 'react';
+import { colors } from '@src/theme/colors';
 import {
   StyleProp,
   StyleSheet,
@@ -37,7 +38,7 @@ const CustomInput: FC<Props> = ({
         <TextInput
           style={[styles.input, inputStyle]}
           placeholder={placeholder}
-          placeholderTextColor="#515050"
+          placeholderTextColor={colors.grey600}
           secureTextEntry={isPassword ? !showPassword : false}
           {...rest}
         />
@@ -68,10 +69,10 @@ const styles = StyleSheet.create({
     padding: 12,
     marginVertical: 10,
     borderRadius: 8,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     shadowOffset: { height: 2, width: 2 },
     shadowRadius: 3,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOpacity: 0.2,
   },
   label: {
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    color: '#3b3b3b',
+    color: colors.grey700,
     paddingVertical: 8,
   },
   eyeButton: {
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     marginTop: 4,
-    color: 'red',
+    color: colors.error,
     fontSize: 13,
   },
 });

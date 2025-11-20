@@ -1,65 +1,63 @@
-import React, { FC } from 'react';
+import React from 'react';
+import { colors } from '@src/theme/colors';
 import {
   Pressable,
   StyleProp,
   StyleSheet,
   Text,
   TextStyle,
+  ViewStyle,
 } from 'react-native';
 
 interface Props {
   onPress?: () => void;
   title?: string;
   titleStyle?: StyleProp<TextStyle>;
-  buttonStyle?: StyleProp<TextStyle>;
+  buttonStyle?: StyleProp<ViewStyle>;
   loading?: boolean;
 }
 
-const CustomButton: FC<Props> = ({
-  title,
+const CustomButton: React.FC<Props> = ({
+  title = '',
   titleStyle,
   buttonStyle,
   onPress,
-  loading,
-}) => {
-  return (
-    <Pressable
-      style={({ pressed }) => ({
-        ...styles.container,
-        ...buttonStyle,
-        opacity: pressed ? 0.5 : 1,
-      })}
-      onPress={onPress}
-    >
-      {loading ? (
-        <Text style={[styles.btnText, titleStyle]}>Loading...</Text>
-      ) : (
-        <Text style={[styles.btnText, titleStyle]}>{title}</Text>
-      )}
-    </Pressable>
-  );
-};
+  loading = false,
+}) => (
+  <Pressable
+    style={({ pressed }) => [
+      styles.container,
+      buttonStyle,
+      pressed && styles.pressed,
+    ]}
+    onPress={onPress}
+    disabled={loading}
+  >
+    <Text style={[styles.btnText, titleStyle]}>
+      {loading ? 'Loading...' : title}
+    </Text>
+  </Pressable>
+);
 
 export default CustomButton;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#070e73',
+    backgroundColor: colors.primaryDark,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 15,
     padding: 12,
     borderRadius: 12,
-    shadowOffset: {
-      height: 4,
-      width: 2,
-    },
+    shadowOffset: { height: 3, width: 2 },
     shadowRadius: 4,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOpacity: 0.4,
+  },
+  pressed: {
+    opacity: 0.5,
   },
   btnText: {
     fontSize: 18,
-    color: '#fff',
+    color: colors.surface,
   },
 });

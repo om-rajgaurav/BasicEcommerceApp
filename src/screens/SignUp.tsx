@@ -1,4 +1,5 @@
 import React, { FC, useState } from 'react';
+import { colors } from '@src/theme/colors';
 import { Alert, StyleSheet, View } from 'react-native';
 import CustomInput from '../components/CustomInput';
 import { NavUtils } from '@utils/index';
@@ -124,7 +125,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   error: {
-    color: 'red',
+    color: colors.error,
     marginBottom: 5,
     marginLeft: 4,
   },
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
   },
   SignUpTxt: {
     fontWeight: '700',
-    color: '#162ff0',
+    color: colors.primary,
     fontStyle: 'normal',
   },
 });

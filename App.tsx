@@ -1,14 +1,14 @@
 import React, { FC } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Navigation from '@navigation/Navigation';
-import { AuthContextProvider } from '@src/hooks/AuthContext';
+import Provider from '@src/hooks/Provider';
 
 const App: FC = () => {
   return (
     <SafeAreaProvider>
-      <AuthContextProvider>
+      <Provider>
         <Navigation />
-      </AuthContextProvider>
+      </Provider>
     </SafeAreaProvider>
   );
 };

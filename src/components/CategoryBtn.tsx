@@ -1,4 +1,5 @@
 import React, { FC } from 'react';
+import { colors } from '@src/theme/colors';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface Props {
@@ -23,10 +24,10 @@ export default CategoryBtn;
 const styles = StyleSheet.create({
   container: {
     padding: 10,
-    backgroundColor: '#c6c6c6',
+    backgroundColor: colors.grey400,
     borderRadius: 8,
   },
-  text: { color: '#005008', fontSize: 16 },
-  activeStyle: { backgroundColor: '#000000' },
-  activeText: { fontWeight: 'bold', color: '#c9c6c6' },
+  text: { color: colors.success, fontSize: 16 },
+  activeStyle: { backgroundColor: colors.textPrimary },
+  activeText: { fontWeight: 'bold', color: colors.grey400 },
 });

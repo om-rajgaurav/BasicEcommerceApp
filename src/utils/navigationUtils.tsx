@@ -11,7 +11,7 @@ export const navigate = (routeName: string, params?: object) => {
     navigationRef.dispatch(CommonActions.navigate(routeName, params));
   }
 };
-export const replace = (routeName: string, params?: object) => {
+export const replace = (routeName: string, params?: object, p0?: { productId: string; }) => {
   if (navigationRef.isReady()) {
     navigationRef.dispatch(StackActions.replace(routeName, params));
   }

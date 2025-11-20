@@ -1,4 +1,5 @@
 import React from 'react';
+import { colors } from '@src/theme/colors';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 
 type Product = {
@@ -15,21 +16,12 @@ type Product = {
 
 interface ProductCardProps {
   product: Product;
-  onPress?: (product: Product) => Product | void;
-  onAddToCart?: (product: Product) => Product | void;
+  onPress?: () => void;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({
-  product,
-  onPress,
-  onAddToCart,
-}) => {
+const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
   return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={() => onPress?.(product)}
-      activeOpacity={0.9}
-    >
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.9}>
       <Image source={{ uri: product.poster }} style={styles.image} />
 
       <View style={styles.details}>
@@ -55,7 +47,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 const styles = StyleSheet.create({
   card: {
     width: '100%',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     overflow: 'hidden',
     marginVertical: 10,
@@ -70,7 +62,7 @@ const styles = StyleSheet.create({
   },
   category: {
     fontSize: 12,
-    color: '#777',
+    color: colors.textSecondary,
     marginBottom: 4,
     textTransform: 'capitalize',
   },
@@ -81,7 +73,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    color: '#666',
+    color: colors.textSecondary,
     marginBottom: 12,
   },
   priceRow: {
@@ -91,12 +83,12 @@ const styles = StyleSheet.create({
   salePrice: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#E53935',
+    color: colors.error,
     marginRight: 10,
   },
   mrp: {
     fontSize: 15,
-    color: '#999',
+    color: colors.textDisabled,
     textDecorationLine: 'line-through',
   },
 });

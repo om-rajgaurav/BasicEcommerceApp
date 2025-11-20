@@ -1,4 +1,5 @@
 import React, { FC, ReactNode } from 'react';
+import { colors } from '@src/theme/colors';
 import { StyleSheet, Text, View } from 'react-native';
 import CustomButton from './CustomButton';
 
@@ -65,11 +66,11 @@ const styles = StyleSheet.create({
   },
   SignUpTxt: {
     fontWeight: '700',
-    color: '#162ff0',
+    color: colors.primary,
   },
   errorText: {
     marginTop: 15,
-    color: 'red',
+    color: colors.error,
     fontSize: 19,
     textAlign:'center',
   },

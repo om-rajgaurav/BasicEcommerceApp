@@ -5,6 +5,7 @@ import { NavUtils, storage } from '@utils/index';
 import { navConst } from '@constants/navConstants';
 import FormContainer from '@components/FormContainer';
 import client from '@services/client';
+import useAuth from '@src/hooks/AuthContext';
 
 type FormData = {
   email: string;
@@ -14,6 +15,7 @@ type FormData = {
 type Errors = Partial<FormData>;
 
 const SignIn: FC = () => {
+  const {setIsAuthenticated,setBusy} = useAuth();
   const [form, setForm] = useState<FormData>({
     email: '',
     password: '',
@@ -52,9 +54,8 @@ const SignIn: FC = () => {
       const authToken = res.data.token;
       storage.saveItem('auth_token', authToken);
       if (res.status === 200) {
-        NavUtils.navigate(navConst.HOME, {
-          user: res.data,
-        });
+        setIsAuthenticated?.(true);
+        setBusy?.(false);
       }
       setLoading(false);
     } catch (error) {
