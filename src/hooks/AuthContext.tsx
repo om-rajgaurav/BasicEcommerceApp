@@ -3,8 +3,10 @@ import { storage } from '@src/utils';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 type profile = {
+  id: string;
   name: string;
   email: string;
+  image?: string;
 };
 
 interface defaultValueProps {
@@ -13,24 +15,24 @@ interface defaultValueProps {
   busy: boolean;
   setIsAuthenticated?: (value: boolean) => void;
   setBusy?: (value: boolean) => void;
+  updateProfile?: (profile: profile) => void;
 }
 
 const AuthContext = createContext<defaultValueProps>({
   isAuthenticated: false,
   profile: null,
   busy: true,
-  setIsAuthenticated: () => { },
-  setBusy: () => {},
+  setIsAuthenticated() {},
+  setBusy() {},
+  updateProfile() {},
 });
 
-export const AuthProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [profile, setProfile] = useState<defaultValueProps['profile']>(null);
   const [busy, setBusy] = useState(true);
+
+  console.log('profile', profile);
 
   let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
 
@@ -66,7 +68,18 @@ export const AuthProvider = ({
     };
   }, []);
 
-  const value = { isAuthenticated, profile, busy,setIsAuthenticated,setBusy };
+  const updateProfile = (profile: profile) => {
+    setProfile(profile);
+  };
+
+  const value = {
+    busy,
+    setBusy,
+    profile,
+    updateProfile,
+    isAuthenticated,
+    setIsAuthenticated,
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
