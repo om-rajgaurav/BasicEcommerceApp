@@ -51,24 +51,37 @@ const Profile: FC = () => {
     });
   };
 
-  const profileImage = authContext?.profile?.image?.replace('192.168.1.12', 'localhost');
+  const profileImage = authContext?.profile?.image?.replace(
+    '192.168.1.12',
+    'localhost',
+  );
 
   return (
-    <TouchableOpacity onPress={handleImageUpload} style={styles.container} activeOpacity={0.8}>
-      <View style={styles.gradientContainer} />
-      <View style={styles.avatarSlot}>
-        <View style={styles.avatarBorder}>
-          <View style={styles.profileImageContainer}>
-            {profileImage ? (
-              <Image source={{ uri: profileImage }} style={styles.profileImage} />
-            ) : (
-              <Text style={styles.placeholder}>No Image</Text>
-            )}
+    <View>
+      <TouchableOpacity
+        onPress={handleImageUpload}
+        style={styles.container}
+        activeOpacity={0.8}
+      >
+        <View style={styles.gradientContainer} />
+        <View style={styles.avatarSlot}>
+          <View style={styles.avatarBorder}>
+            <View style={styles.profileImageContainer}>
+              {profileImage ? (
+                <Image
+                  source={{ uri: profileImage }}
+                  style={styles.profileImage}
+                />
+              ) : (
+                <Text style={styles.placeholder}>No Image</Text>
+              )}
+            </View>
           </View>
         </View>
-      </View>
-      <Text style={styles.name}>{authContext?.profile?.name ?? 'Guest'}</Text>
-    </TouchableOpacity>
+        <Text style={styles.name}>{authContext?.profile?.name ?? 'Guest'}</Text>
+      </TouchableOpacity>
+      <Text style={styles.logout}>Logout</Text>
+    </View>
   );
 };
 
@@ -129,5 +142,11 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#060606',
+  },
+  logout: {
+    marginTop: 12,
+    fontSize: 16,
+    color: '#ff3b30',
+    textAlign: 'center',
   },
 });
